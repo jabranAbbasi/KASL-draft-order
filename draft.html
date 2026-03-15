@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KASL Draft Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Logo -->
+<div class="logo-text-board">
+  <span class="logo-top">Kharal Abbasian Super League</span>
+  <span class="logo-bottom"></span>
+</div>
+
+<h1 class="title">KASL Draft Order</h1>
+
+<div id="draftBoard" class="card-container"></div>
+
+<div class="buttons">
+  <button onclick="shuffleTeams()" class="btn">Shuffle Draft Order</button>
+  <button onclick="reset()" class="btn btn-red">Reset</button>
+</div>
+
+<script>
+let teams = JSON.parse(localStorage.getItem("teams")) || [];
+
+const board = document.getElementById("draftBoard");
+
+// Render cards
+function render(){
+  board.innerHTML = "";
+  teams.forEach((team,i)=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h3>#${i+1}</h3><p>${team}</p>`;
+    board.appendChild(card);
+  });
+}
+
+// Shuffle with animation
+function shuffleTeams(){
+  const cards = Array.from(document.querySelectorAll(".card"));
+  cards.forEach(card=>{
+    card.style.transform = "translateY(-20px)";
+    card.style.opacity = "0.5";
+  });
+  setTimeout(()=>{
+    // Shuffle array
+    for(let i = teams.length-1; i>0;i--){
+      let j = Math.floor(Math.random()*(i+1));
+      [teams[i],teams[j]] = [teams[j],teams[i]];
+    }
+    render();
+    // Animate in
+    const newCards = Array.from(document.querySelectorAll(".card"));
+    newCards.forEach(card=>{
+      card.style.transform = "translateY(0)";
+      card.style.opacity = "1";
+    });
+  }, 500);
+}
+
+function reset(){
+  localStorage.clear();
+  window.location="index.html";
+}
+
+render();
+</script>
+
+</body>
+</html>

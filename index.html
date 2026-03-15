@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KASL Draft Setup</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Logo -->
+  <div class="logo-text">
+    <span class="logo-top">Kharal Abbasian Super League</span>
+    <span class="logo-bottom"></span>
+  </div>
+
+  <h2>KASL Draft Setup</h2>
+  <p>Enter all franchise names</p>
+
+  <form id="teamForm">
+    <div class="team-grid">
+      <input type="text" placeholder="Team 1" required>
+      <input type="text" placeholder="Team 2" required>
+      <input type="text" placeholder="Team 3" required>
+      <input type="text" placeholder="Team 4" required>
+      <input type="text" placeholder="Team 5" required>
+      <input type="text" placeholder="Team 6" required>
+      <input type="text" placeholder="Team 7" required>
+      <input type="text" placeholder="Team 8" required>
+      <input type="text" placeholder="Team 9" required>
+      <input type="text" placeholder="Team 10" required>
+      <input type="text" placeholder="Team 11" required>
+      <input type="text" placeholder="Team 12" required>
+    </div>
+    <button type="submit" class="btn">Start Draft</button>
+  </form>
+
+</div>
+
+<script>
+document.getElementById("teamForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  let teams = [];
+  document.querySelectorAll("input").forEach(input=>{
+    teams.push(input.value)
+  })
+  localStorage.setItem("teams", JSON.stringify(teams));
+  window.location = "draft.html";
+});
+</script>
+
+</body>
+</html>
